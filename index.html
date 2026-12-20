@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive calculator with decimal arithmetic and keyboard shortcuts.">
+  <title>Interactive Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="calculator" aria-labelledby="title">
+    <header>
+      <h1 id="title">Interactive Calculator</h1>
+      <a href="https://github.com/Yogesh-dev02/Interactive-Calculator">Source code ↗</a>
+    </header>
+    <section class="screen" aria-label="Calculator display">
+      <p id="previous" class="previous" aria-hidden="true">&nbsp;</p>
+      <output id="display" aria-live="polite">0</output>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <div class="keys" id="keys" aria-label="Calculator keypad">
+      <button class="utility wide" data-key="AC">Clear</button>
+      <button class="utility" data-key="Backspace" aria-label="Delete last character">⌫</button>
+      <button class="operator" data-key="/" aria-label="Divide">÷</button>
+      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+      <button class="operator" data-key="*" aria-label="Multiply">×</button>
+      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+      <button class="operator" data-key="-" aria-label="Subtract">−</button>
+      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+      <button class="operator" data-key="+" aria-label="Add">+</button>
+      <button class="wide" data-key="0">0</button><button data-key="." aria-label="Decimal point">.</button>
+      <button class="equals" data-key="=" aria-label="Equals">=</button>
+    </div>
+    <p class="hint"><kbd>Enter</kbd> equals · <kbd>Backspace</kbd> delete · <kbd>Esc</kbd> clear</p>
+    <footer><a href="https://yogesh-dev02.github.io/Portfolio/">Yogesh Srivastava · Portfolio</a></footer>
+  </main>
+</body>
+</html>

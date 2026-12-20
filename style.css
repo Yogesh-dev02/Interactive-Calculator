@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #ecf4f3;
+  background: #0a171e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 0%, #244d50, #0a171e 65%);
+}
+.calculator {
+  width: min(100%, 440px); padding: clamp(16px, 5vw, 26px);
+  background: #13242c; border: 1px solid #30454b; border-radius: 26px;
+  box-shadow: 0 24px 80px #050c10a0;
+}
+header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:20px; }
+h1 { font-size: clamp(18px, 4.5vw, 22px); margin:0; letter-spacing:-.02em; }
+a { color: #8be8ce; text-underline-offset:4px; }
+header a { font-size:12px; white-space:nowrap; }
+.screen { background:#0b191f; border:1px solid #30454b; border-radius:16px; padding:18px; min-height:142px; margin-bottom:16px; text-align:right; }
+.previous { margin:0 0 8px; color:#a4b9bb; font-size:14px; overflow-wrap:anywhere; min-height:1.2em; }
+output { display:block; font-size:clamp(26px, 7vw, 42px); line-height:1.15; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.message { color:#ffbaad; font-size:13px; margin:8px 0 0; min-height:16px; }
+.keys { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+button {
+  border:1px solid #31474c; border-radius:14px; background:#22373f; color:inherit; font:inherit;
+  font-size:24px; font-weight:600; min-height:62px; cursor:pointer; transition:background .15s, transform .15s;
+  touch-action: manipulation;
+}
+button:hover { background:#304b53; }
+button:active { transform:scale(.96); }
+button:focus-visible, a:focus-visible { outline:3px solid #a8fff0; outline-offset:3px; }
+.wide { grid-column:span 2; }
+.utility { background:#3b444b; color:#ffe1c6; font-size:18px; }
+.operator { background:#204d50; color:#bcf5e5; }
+.equals { background:#8be8ce; color:#0c2925; border-color:#8be8ce; }
+.equals:hover { background:#b7f6e5; }
+.hint { text-align:center; color:#b0c0c2; font-size:12px; line-height:1.8; margin:18px 0 10px; }
+kbd { font-family:inherit; color:#e0e7e8; }
+footer { text-align:center; font-size:12px; }
+@media (max-width:350px) { .keys {gap:7px} button {min-height:54px} header {align-items:flex-start; flex-direction:column} }
+@media (prefers-reduced-motion:reduce) { button {transition:none} }
