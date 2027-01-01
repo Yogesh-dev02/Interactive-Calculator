@@ -46,4 +46,15 @@ assert.equal(enter("8/-2=").expression, "-4");
 assert.equal(enter("2+3==").expression, "5");
 assert.throws(() => evaluate("1e308*10"), /out of range/);
 
+// A leading decimal inserts two characters. Accept both or neither.
+for (const operator of ["+", "-", "*", "/"]) {
+  const fits = "1".repeat(77) + operator;
+  const tooLong = "1".repeat(78) + operator;
+  assert.equal(enter(fits + ".").expression, fits + "0.");
+  assert.equal(enter(tooLong + ".").expression, tooLong);
+  assert.equal(enter(tooLong + ".5").expression, tooLong + "5");
+}
+const digits = "1".repeat(79);
+assert.equal(enter(digits + ".5").expression, digits + ".");
+
 console.log("All calculator tests passed.");
