@@ -36,6 +36,7 @@ function evaluateExpression(expression) {
 }
 
 function createCalculator() {
+  const maxLength = 80;
   let expression = "", previous = "", message = "", evaluated = false;
   const snapshot = () => ({ expression, previous, message, evaluated });
   function press(key) {
@@ -62,15 +63,15 @@ function createCalculator() {
       if (evaluated) expression = previous = "";
       message = "";
       evaluated = false;
-      if (expression.length >= 80) return snapshot();
+      let input = key;
       const trailingNumber = expression.match(/(?:^|[+*/-])(\d*\.?\d*)$/);
       if (key === ".") {
         if (trailingNumber?.[1].includes(".")) return snapshot();
-        if (!expression || /[+*/-]$/.test(expression)) expression += "0";
+        if (!expression || /[+*/-]$/.test(expression)) input = "0.";
       }
-      expression += key;
+      if (expression.length + input.length <= maxLength) expression += input;
     } else if (/^[+*/-]$/.test(key)) {
-      if (expression.length >= 80) return snapshot();
+      if (expression.length >= maxLength) return snapshot();
       message = "";
       evaluated = false;
       if (!expression) {
