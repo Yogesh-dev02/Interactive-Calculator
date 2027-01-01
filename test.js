@@ -22,4 +22,28 @@ assert.equal(c.snapshot().expression, "0.5");
 c.press("AC"); assert.equal(c.snapshot().expression, "");
 c.press("4"); c.press("/"); c.press("0"); c.press("=");
 assert.equal(c.snapshot().message, "Cannot divide by zero.");
+
+// Repair an expression after a failed calculation without clearing it.
+assert.equal(c.snapshot().evaluated, false);
+assert.equal(c.press("Backspace").message, "");
+assert.equal(c.press("2").expression, "4/2");
+assert.deepEqual(c.press("="), {
+  expression: "2", previous: "4/2 =", message: "", evaluated: true
+});
+
+// A decimal starts a fresh calculation after a result.
+assert.equal(c.press(".").expression, "0.");
+assert.equal(c.snapshot().previous, "");
+
+// Replacing an operator and entering a negative factor use different paths.
+function enter(keys) {
+  const calculator = createCalculator();
+  for (const key of keys) calculator.press(key);
+  return calculator.snapshot();
+}
+assert.equal(enter("8+*2=").expression, "16");
+assert.equal(enter("8/-2=").expression, "-4");
+assert.equal(enter("2+3==").expression, "5");
+assert.throws(() => evaluate("1e308*10"), /out of range/);
+
 console.log("All calculator tests passed.");
